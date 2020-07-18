@@ -19,15 +19,20 @@ While **Components** apply attributes to **Entities**, **Behaviors** will act on
 
 ### Patrol
 
-| `pass()` | `excute()` |
-|:- |:- |
-| Always. | Walk for an amount of time, pause for an amount of time, then repeat.. (reverse direction upon **wall** or **ledge**). |
+| `pass()` | `excute()` | |
+|:- |:- | - |
+| Always. | Walk for an amount of time, pause for an amount of time, then repeat.. (reverse direction upon **wall** or **ledge**). | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/patrol.gif?raw=true) |
 
 ### Attack
-Attack identified `target` until *conditions are met. (*conditions undetermined as of yet)
+
+| `pass()` | `excute()` | |
+|:- |:- | - |
+| Has a target | Attack identified target until *conditions are met. (*conditions undetermined as of yet) | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/attack.gif?raw=true) |
 
 ### Slingshot
-Fling oneself in at an arc and direction, and then returning to it's original position.
+| `pass()` | `excute()` | |
+|:- |:- | - |
+| Has a target | Fling oneself in at an arc and direction, and then returning to it's original position.| |
 
 ## Environment
 
