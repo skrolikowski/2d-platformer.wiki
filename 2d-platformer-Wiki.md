@@ -7,6 +7,10 @@
 ## Entities
 
 ## Components
+Components make up an **Entity**'s attributes. Each component will add additional attributes and helper functions to manage those attributes. Zero to many components can be added per **Entity**.
+
+
+> Using [Modern](https://github.com/skrolikowski/modern) for a pseudo-OOP and [Mixin](https://en.wikipedia.org/wiki/Mixin) support. Sort of like [Entity Component Systems](https://en.wikipedia.org/wiki/Entity_component_system).
 
 ## Behaviors
 Each behavior has two required methods:
@@ -17,22 +21,23 @@ While **Components** apply attributes to **Entities**, **Behaviors** will act on
 - Does the **Entity** have the attributes? (e.g. **Components**)
 - Have the condition been met to execute the behavior? (e.g. `pass() == true`)
 
-### Patrol
+> <small>Behaviors ideas inspired by [Build A Bad Guy Workshop by Garret Bright](https://www.gamasutra.com/blogs/GarretBright/20140422/215978/Build_a_Bad_Guy_Workshop__Designing_enemies_for_retro_games.php).</small>
 
-| `pass()` | `excute()` | |
-|:- |:- | - |
-| Always. | Walk for an amount of time, pause for an amount of time, then repeat.. (reverse direction upon **wall** or **ledge**). | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/patrol.gif?raw=true) |
+#### List of Behaviors
 
-### Attack
+Every behavior has timer capabilities thanks to [hump.timer](https://hump.readthedocs.io/en/latest/timer.html) (`t` is used to give general sense of time).
 
-| `pass()` | `excute()` | |
-|:- |:- | - |
-| Has a target | Attack identified target until *conditions are met. (*conditions undetermined as of yet) | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/attack.gif?raw=true) |
+| Name          | Does...                                                      | If..                 | Component(s)      | Preview                                                      |
+| ------------- | ------------------------------------------------------------ | -------------------- | ----------------- | ------------------------------------------------------------ |
+| **Patrol**    | Walk for `t`, pause for `t`.                                 | --                   | Axis              | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/patrol.gif?raw=true) |
+| **Sinwave**   | Move in sine wave fashion.                                   | --                   | Axis              |                                                              |
+| **Bounce**    | Reverse direction.                                           | `ledge/wall` contact | Axis              |                                                              |
+| **Slingshot** | Project in `angle` + `range` for `t`, then return to original `pos`. | detects `target`     | Axis, Detection   |                                                              |
+| **Alert**     | Alerts nearby allies to presense of `target`.                | detects `target`     | Detection         |                                                              |
+| **Revive**    | Revive oneself after `t`.                                    | is dead              | Life              |                                                              |
+| **Regen**     | Regain HP at `hp/dt `for `t`.                                | `hp < maxHP`         | Life              |                                                              |
+| **Attack**    | Attack identified `target`                                   | detects `target`     | Attack, Detection | ![](https://github.com/skrolikowski/2d-platformer/blob/master/res/wiki/attack.gif?raw=true) |
 
-### Slingshot
-| `pass()` | `excute()` | |
-|:- |:- | - |
-| Has a target | Fling oneself in at an arc and direction, and then returning to it's original position.| |
 
 ## Environment
 
